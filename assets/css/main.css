@@ -3560,14 +3560,19 @@ html[lang="ja"] .contact-cta-text-container {
     cursor: zoom-in;
     user-select: none;
 }
+/* Zoomed: margin:auto centers the image when it's smaller than the screen
+   in either direction, and still lets it scroll when it's bigger. */
 .image-viewer.is-zoomed .image-viewer-stage{
-    display: block;
+    align-items: flex-start;
+    justify-content: flex-start;
     overflow: auto;
     padding: 0;
 }
 .image-viewer.is-zoomed .image-viewer-stage img{
     max-width: none;
     max-height: none;
+    margin: auto;
+    flex-shrink: 0;
     cursor: grab;
 }
 .image-viewer-caption{
