@@ -3417,6 +3417,46 @@ html[lang="ja"] .contact-cta-text-container {
     height: 40px;
 }
 
+/* Dividers between the intro, A.T.L.A.S. and Engine sections:
+   a line that fades in from both sides, a soft red glow, and a small
+   diamond in the middle. */
+.section-atlas,
+.section-engine{
+    position: relative;
+}
+.section-atlas::before,
+.section-engine::before{
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(80%, 900px);
+    height: 1px;
+    background: linear-gradient(90deg,
+        transparent 0%,
+        rgba(176, 0, 32, 0.35) 25%,
+        var(--accent-color-2) 50%,
+        rgba(176, 0, 32, 0.35) 75%,
+        transparent 100%);
+    box-shadow: 0 0 18px 1px rgba(176, 0, 32, 0.45);
+    pointer-events: none;
+}
+.section-atlas::after,
+.section-engine::after{
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 10px;
+    height: 10px;
+    transform: translate(-50%, -50%) rotate(45deg);
+    background: var(--secondary);
+    border: 1px solid var(--accent-color-2);
+    box-shadow: 0 0 12px rgba(176, 0, 32, 0.8), inset 0 0 4px rgba(176, 0, 32, 0.6);
+    pointer-events: none;
+}
+
 /* A.T.L.A.S. */
 .atlas-container{
     display: flex;
@@ -3451,4 +3491,115 @@ html[lang="ja"] .contact-cta-text-container {
         flex-direction: row;
         gap: 80px;
     }
+}
+
+/* Radical Dreams Engine */
+.engine-container{
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+.engine-text{
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+.engine-text p{
+    margin: 0;
+}
+.engine-figure{
+    margin: 20px 0 0;
+}
+.engine-figure a{
+    display: block;
+    cursor: zoom-in;
+}
+.engine-figure img{
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 8px;
+    transition: opacity 0.2s ease;
+}
+.engine-figure a:hover img{
+    opacity: 0.85;
+}
+
+/* Image viewer */
+.image-viewer-lock{
+    overflow: hidden;
+}
+.image-viewer{
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    display: flex;
+    flex-direction: column;
+    background: rgba(0, 0, 0, 0.92);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.2s ease, visibility 0.2s ease;
+}
+.image-viewer.is-open{
+    opacity: 1;
+    visibility: visible;
+}
+.image-viewer-stage{
+    flex: 1 1 auto;
+    min-height: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 56px 16px 16px;
+    overflow: hidden;
+}
+.image-viewer-stage img{
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    cursor: zoom-in;
+    user-select: none;
+}
+.image-viewer.is-zoomed .image-viewer-stage{
+    display: block;
+    overflow: auto;
+    padding: 0;
+}
+.image-viewer.is-zoomed .image-viewer-stage img{
+    max-width: none;
+    max-height: none;
+    cursor: grab;
+}
+.image-viewer-caption{
+    margin: 0;
+    padding: 12px 16px 20px;
+    text-align: center;
+    font-size: 14px;
+    color: rgba(255, 255, 255, 0.75);
+}
+.image-viewer.is-zoomed .image-viewer-caption{
+    display: none;
+}
+.image-viewer-close{
+    position: absolute;
+    top: 12px;
+    right: 16px;
+    z-index: 1;
+    width: 44px;
+    height: 44px;
+    border: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.12);
+    color: #fff;
+    font-size: 30px;
+    line-height: 1;
+    cursor: pointer;
+}
+.image-viewer-close:hover{
+    background: rgba(255, 255, 255, 0.25);
+}
+.engine-figure figcaption{
+    margin-top: 10px;
+    font-size: 14px;
+    opacity: 0.7;
 }
