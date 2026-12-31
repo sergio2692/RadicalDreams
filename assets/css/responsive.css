@@ -875,3 +875,10 @@
         --bs-gutter-y: 100px; 
     }
 }
+
+/* Keep side-column headings inside their column on smaller desktops */
+@media screen and (min-width: 992px) and (max-width: 1299.98px) {
+    html[lang="en"] .team-title-container h2{
+        font-size: min(80px, 6.2vw);
+    }
+}
